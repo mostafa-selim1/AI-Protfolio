@@ -1,0 +1,695 @@
+/* ==========================================================================
+   1. الإعدادات العامة والمتغيرات (لا تغيرها لضمان ثبات الألوان)
+   ========================================================================== */
+:root {
+    --bg-color: #0b0f19;
+    --second-bg-color: #111827;
+    --text-color: #f3f4f6;
+    --main-color: #00df9a;
+    --accent-color: #3b82f6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* زر الصعود للأعلى */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    display: none;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+    background: var(--text-color);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   2. الهيدر وشريط التنقل (Navbar)
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(11, 15, 25, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--main-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--main-color);
+}
+
+/* زر الموبايل المطور */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 101;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background: var(--text-color);
+    transition: 0.3s ease-in-out;
+}
+
+/* ==========================================================================
+   3. الشاشة الرئيسية (Hero Section)
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 20px 40px;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h3 {
+    font-size: 24px;
+    color: var(--accent-color);
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    min-height: 60px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #9ca3af;
+    margin-bottom: 30px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.primary-btn {
+    background: var(--main-color);
+    color: var(--bg-color);
+    border: none;
+}
+
+.primary-btn:hover {
+    box-shadow: 0 0 20px rgba(0, 223, 154, 0.4);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    border: 2px solid var(--main-color);
+    color: var(--main-color);
+}
+
+.secondary-btn:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 300px;
+}
+
+.ai-hub-icon {
+    font-size: 120px;
+    color: var(--main-color);
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+}
+
+.glowing-circle {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: var(--main-color);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ==========================================================================
+   4. الأقسام العامة وقسم About & Skills
+   ========================================================================== */
+section {
+    padding: 100px 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title span {
+    color: var(--main-color);
+}
+
+.about-section {
+    background: var(--bg-color);
+}
+
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-info h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.about-info p {
+    color: #9ca3af;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+.personal-details {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.detail i {
+    color: var(--main-color);
+    font-size: 20px;
+}
+
+/* المهارات */
+.skills-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.skill-box {
+    background: var(--second-bg-color);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.bar-container {
+    width: 100%;
+    height: 8px;
+    background: #1f2937;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--main-color));
+    border-radius: 5px;
+}
+
+/* ==========================================================================
+   5. قسم المشاريع (Projects) مع الـ Grid المتجاوب
+   ========================================================================== */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: var(--second-bg-color);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    border-color: var(--main-color);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--second-bg-color);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.project-img {
+    height: 200px;
+    background: #1f2937;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    color: var(--accent-color);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-info h4 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: #9ca3af;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.project-link {
+    color: var(--main-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   6. قسم التعليم والخط الزمني (Timeline Section)
+   ========================================================================== */
+.timeline-section {
+    background: var(--second-bg-color);
+    max-width: 100%;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: var(--main-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background-color: var(--second-bg-color);
+    border: 4px solid var(--main-color);
+    top: 24px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.left { left: 0; }
+.right { left: 50%; }
+.right::after { left: -8px; right: auto; }
+
+.timeline-content {
+    padding: 25px;
+    background: var(--bg-color);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.date {
+    color: var(--main-color);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   7. قسم الاتصال والفوتر (Contact & Footer)
+   ========================================================================== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.contact-info-boxes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-box {
+    background: var(--second-bg-color);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-box i {
+    font-size: 32px;
+    color: var(--main-color);
+    margin-bottom: 12px;
+}
+
+.info-box h4 {
+    margin-bottom: 5px;
+}
+
+.info-box a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: 0.3s;
+}
+.info-box a:hover {
+    color: var(--main-color);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    background: var(--second-bg-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--main-color);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 223, 154, 0.1);
+}
+
+footer {
+    background: #070a12;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100%;
+}
+
+.social-medias {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.social-medias a {
+    color: var(--text-color);
+    font-size: 24px;
+    transition: 0.3s ease;
+}
+
+.social-medias a:hover {
+    color: var(--main-color);
+    transform: translateY(-3px);
+}
+
+.footer-author a {
+    color: var(--main-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   8. القواعد الذهبية للتجاوب الكامل (Responsive Media Queries)
+   ========================================================================== */
+
+/* للشاشات المتوسطة والأيباد (أقل من 992px) */
+@media (max-width: 992px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 140px;
+        justify-content: center;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .hero-btns {
+        justify-content: center;
+    }
+    .hero-image {
+        min-width: 100%;
+        margin-top: 20px;
+    }
+    .contact-container {
+        grid-template-columns: 1fr; /* تحويل كتل الاتصال لعمود واحد */
+    }
+}
+
+/* للهواتف الذكية (أقل من 768px) - أهم جزء للموبايل */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 20px; /* تقليص الحواف في الموبايل لزيادة مساحة العرض */
+    }
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    /* تحويل المنيو العلوية لقائمة موبايل منسدلة بشكل عصري */
+    .menu-toggle {
+        display: flex;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(11, 15, 25, 0.98);
+        padding: 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 20px;
+        text-align: center;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.4);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+
+    /* ضبط أبعاد الشاشة الرئيسية للموبايل */
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-content p {
+        font-size: 16px;
+    }
+    .ai-hub-icon {
+        font-size: 90px;
+    }
+    .glowing-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    /* تفكيك الخط الزمني (Timeline) ليعرض فوق بعضه بشكل مريح بدلاً من العرض الجانبي الضيق */
+    .timeline::after {
+        left: 20px; /* نقل الخط الرئيسي لليسار */
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 45px;
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+    .timeline-item.left, .timeline-item.right {
+        left: 0;
+    }
+    .timeline-item::after {
+        left: 12px !important;
+        right: auto !important;
+        top: 28px;
+    }
+
+    /* ضبط الفتحات والمجموعات داخل الفروم */
+    .input-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* للهواتف الصغيرة جداً (أقل من 480px) */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 26px;
+    }
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn {
+        width: 100%; /* جعل الأزرار تأخذ كامل العرض لسهولة الضغط بالإصبع */
+    }
+    .projects-grid {
+        grid-template-columns: 1fr; /* كارت واحد في الصف للحفاظ على حجم العناصر */
+    }
+}
